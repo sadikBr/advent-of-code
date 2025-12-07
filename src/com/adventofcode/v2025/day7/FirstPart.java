@@ -1,11 +1,41 @@
 package com.adventofcode.v2025.day7;
 
+import java.util.HashSet;
+
+import com.adventofcode.utils.AdventOfCodeUtils;
+
 public class FirstPart {
 
 	public static int getSolution(String filePath) {
 		System.out.println("Day 07 First Part.");
+		final var fileContent = AdventOfCodeUtils.readFile(filePath);
+		final var lines = fileContent.split("\n");
 
-		return -1;
+		final var positions = new HashSet<Integer>();
+		final var startPosition = lines[0].indexOf('S');
+		positions.add(startPosition);
+
+		var splitCount = 0;
+		for (var i = 1; i < lines.length; i++) {
+			final var itemsToRemove = new HashSet<Integer>();
+			final var itemsToAdd = new HashSet<Integer>();
+			for (final var x : positions) {
+				if (lines[i].charAt(x) == '^') {
+					splitCount += 1;
+					itemsToAdd.add(x - 1);
+					itemsToAdd.add(x + 1);
+					itemsToRemove.add(x);
+				}
+			}
+
+			positions.addAll(itemsToAdd);
+
+			for (final var item : itemsToRemove) {
+				positions.remove(item);
+			}
+		}
+
+		return splitCount;
 	}
 
 }
