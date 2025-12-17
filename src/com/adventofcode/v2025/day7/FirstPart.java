@@ -1,13 +1,19 @@
 package com.adventofcode.v2025.day7;
 
 import java.util.HashSet;
+import java.util.logging.Logger;
 
 import com.adventofcode.utils.AdventOfCodeUtils;
 
 public class FirstPart {
 
+	private static final Logger LOGGER = Logger.getLogger(FirstPart.class.getName());
+
+	private FirstPart() {
+	}
+
 	public static int getSolution(String filePath) {
-		System.out.println("Day 07 First Part.");
+		LOGGER.info("Day 07 First Part.");
 		final var fileContent = AdventOfCodeUtils.readFile(filePath);
 		final var lines = fileContent.split("\n");
 

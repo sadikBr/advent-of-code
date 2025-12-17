@@ -1,17 +1,22 @@
 package com.adventofcode.v2025.day7;
 
 import java.util.Arrays;
+import java.util.logging.Logger;
 
 import com.adventofcode.utils.AdventOfCodeUtils;
 
 public class SecondPart {
 
-	private static String[] lines;
+	private static final Logger LOGGER = Logger.getLogger(SecondPart.class.getName());
 
+	private static String[] lines;
 	private static long[][] memo;
 
+	private SecondPart() {
+	}
+
 	public static long getSolution(String filePath) {
-		System.out.println("Day 07 Second Part.");
+		LOGGER.info("Day 07 Second Part.");
 		final var fileContent = AdventOfCodeUtils.readFile(filePath);
 		lines = fileContent.split("\n");
 

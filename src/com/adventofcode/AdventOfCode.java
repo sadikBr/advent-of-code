@@ -1,20 +1,25 @@
 package com.adventofcode;
 
-import com.adventofcode.v2025.day8.FirstPart;
-import com.adventofcode.v2025.day8.SecondPart;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import com.adventofcode.v2025.day9.FirstPart;
+import com.adventofcode.v2025.day9.SecondPart;
 
 public class AdventOfCode {
 
+	public static final Logger LOGGER = Logger.getLogger(AdventOfCode.class.getName());
+
 	public static void main(String[] args) {
-		System.out.println("====== Advent Of Code ======");
+		LOGGER.info("====== Advent Of Code ======");
 
-		final var firstPartSolution = FirstPart.getSolution("v2025/day8/input-sample.txt");
+		final var firstPartSolution = FirstPart.getSolution("v2025/day9/input.txt");
 
-		System.out.println("First Part Solution: " + firstPartSolution);
+		LOGGER.log(Level.INFO, "First Part Solution: {0}", firstPartSolution);
 
-		final var secondPartSolution = SecondPart.getSolution("v2025/day8/input-sample.txt");
+		final var secondPartSolution = SecondPart.getSolution("v2025/day9/input.txt");
 
-		System.out.println("Second Part Solution: " + secondPartSolution);
+		LOGGER.log(Level.INFO, "Second Part Solution: {0}", secondPartSolution);
 	}
 
 }

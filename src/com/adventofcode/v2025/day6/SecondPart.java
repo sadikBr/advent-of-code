@@ -12,7 +12,7 @@ public class SecondPart {
 		final var lines = fileContent.split("\n");
 
 		final var operations = lines[lines.length - 1];
-		final var columns = new ArrayList<ArrayList<String>>();
+		var columns = new ArrayList<ArrayList<String>>();
 
 		final var column = new ArrayList<String>();
 		var index = 0;
@@ -35,6 +35,20 @@ public class SecondPart {
 		}
 		columns.add(column);
 
+		columns = restructureColumns(columns);
+
+		var total = 0L;
+
+		final var operationsList = operations.split("\s+");
+		for (var i = 0; i < columns.size(); i++) {
+			final var exp = columns.get(i);
+			total += evaluate(exp, "+".equals(operationsList[i]));
+		}
+
+		return total;
+	}
+
+	private static ArrayList<ArrayList<String>> restructureColumns(ArrayList<ArrayList<String>> columns) {
 		final var newColumns = new ArrayList<ArrayList<String>>();
 		for (final var c : columns) {
 			final var newColumn = new ArrayList<String>();
@@ -51,16 +65,7 @@ public class SecondPart {
 			newColumns.add((ArrayList<String>) newColumn.clone());
 			newColumn.clear();
 		}
-
-		var total = 0L;
-
-		final var operationsList = operations.split("\s+");
-		for (var i = 0; i < newColumns.size(); i++) {
-			final var exp = newColumns.get(i);
-			total += evaluate(exp, "+".equals(operationsList[i]));
-		}
-
-		return total;
+		return newColumns;
 	}
 
 	private static long evaluate(ArrayList<String> expression, boolean isAddition) {
