@@ -1,25 +1,33 @@
 package com.adventofcode;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
 import com.adventofcode.v2026.day1.FirstPart;
 import com.adventofcode.v2026.day1.SecondPart;
+import java.util.logging.Logger;
 
 public class AdventOfCode {
 
-	public static final Logger LOGGER = Logger.getLogger(AdventOfCode.class.getName());
+    public static final Logger LOGGER = Logger.getLogger(
+        AdventOfCode.class.getName()
+    );
 
-	public static void main(String[] args) {
-		LOGGER.info("====== Advent Of Code ======");
+    // Usage: java AdventOfCode.java year day part input-file
+    public static void main(String[] args) {
+        LOGGER.info("====== Advent Of Code ======");
 
-		final var firstPartSolution = FirstPart.getSolution("v2026/day1/input.txt");
+        final var year = args[0];
+        final var day = args[1];
+        final var part = args[2];
+        final var inputFile = args[3];
 
-		LOGGER.log(Level.INFO, "First Part Solution: {0}", firstPartSolution);
+        final var methodArgument = "v" + year + "/day" + day + "/" + inputFile;
+        var solution = 0L;
 
-		final var secondPartSolution = SecondPart.getSolution("v2026/day1/input.txt");
+        if (part.equals("1")) {
+            solution = FirstPart.getSolution(methodArgument);
+        } else if (part.equals("2")) {
+            solution = SecondPart.getSolution(methodArgument);
+        }
 
-		LOGGER.log(Level.INFO, "Second Part Solution: {0}", secondPartSolution);
-	}
-
+        System.out.println("Solution: " + solution);
+    }
 }
