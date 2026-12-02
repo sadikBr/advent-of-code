@@ -1,7 +1,5 @@
 package com.adventofcode;
 
-import com.adventofcode.v2026.day1.FirstPart;
-import com.adventofcode.v2026.day1.SecondPart;
 import java.util.logging.Logger;
 
 public class AdventOfCode {
@@ -11,7 +9,7 @@ public class AdventOfCode {
     );
 
     // Usage: java AdventOfCode.java year day part input-file
-    public static void main(String[] args) {
+    public static void main(String[] args) throws ReflectiveOperationException {
         LOGGER.info("====== Advent Of Code ======");
 
         final var year = args[0];
@@ -19,14 +17,26 @@ public class AdventOfCode {
         final var part = args[2];
         final var inputFile = args[3];
 
-        final var methodArgument = "v" + year + "/day" + day + "/" + inputFile;
-        var solution = 0L;
+        final var partClassName = switch (part) {
+            case "1" -> "FirstPart";
+            case "2" -> "SecondPart";
+            default -> throw new IllegalArgumentException(
+                "Part must be 1 or 2, got: " + part
+            );
+        };
 
-        if (part.equals("1")) {
-            solution = FirstPart.getSolution(methodArgument);
-        } else if (part.equals("2")) {
-            solution = SecondPart.getSolution(methodArgument);
-        }
+        final var className =
+            "com.adventofcode.v" + year + ".day" + day + "." + partClassName;
+        final var methodArgument = "v" + year + "/day" + day + "/" + inputFile;
+
+        final var getSolution = Class.forName(className).getMethod(
+            "getSolution",
+            String.class
+        );
+        // getSolution returns int, long or Long depending on the day
+        final var solution = (
+            (Number) getSolution.invoke(null, methodArgument)
+        ).longValue();
 
         System.out.println("Solution: " + solution);
     }

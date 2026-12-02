@@ -1,39 +1,58 @@
 package com.adventofcode.v2026.day2;
 
 import com.adventofcode.utils.AdventOfCodeUtils;
+import java.util.HashMap;
+import java.util.Map;
 
 public class SecondPart {
 
-	private static final int MAX_VALUE = 100;
+    public static long getSolution(String filePath) {
+        System.out.println("Day 02 Second Part.");
+        var fileContent = AdventOfCodeUtils.readFile(filePath);
+        var lines = fileContent.split("\n");
+        var program = lines[0].strip();
 
-	public static int getSolution(String filePath) {
-		System.out.println("Day 01 Second Part.");
-		var fileContent = AdventOfCodeUtils.readFile(filePath);
-		var lines = fileContent.split("\n");
+        final var sequence = "roygbv";
+        final var sequenceLength = sequence.length();
 
-		var count = 0;
-		var currentRotation = 50;
-		for (var line : lines) {
-			var direction = line.charAt(0);
-			var rotation = Integer.parseInt(line.substring(1));
+        Map<Character, Integer> remaining = new HashMap<>();
+        for (int i = 0; i < program.length(); i++) {
+            char c = program.charAt(i);
+            remaining.put(c, remaining.getOrDefault(c, 0) + 1);
+        }
 
-			count += rotation / MAX_VALUE;
-			rotation = rotation % MAX_VALUE;
+        var distance = 0L;
+        var sequencePointer = 0;
 
-			if (direction == 'L') {
-				if (currentRotation > 0 && currentRotation - rotation <= 0) {
-					count += 1;
-				}
-				currentRotation = (currentRotation - rotation + MAX_VALUE) % MAX_VALUE;
-			} else {
-				if (currentRotation > (currentRotation + rotation) % MAX_VALUE) {
-					count += 1;
-				}
-				currentRotation = (currentRotation + rotation) % MAX_VALUE;
-			}
-		}
+        for (int i = 0; i < program.length(); i++) {
+            char bestChar = 0;
+            int maxSteps = -1;
 
-		return count;
-	}
+            for (int offset = 0; offset < sequenceLength; offset++) {
+                int candidateIndex =
+                    (sequencePointer + offset) % sequenceLength;
+                char candidate = sequence.charAt(candidateIndex);
 
+                if (remaining.getOrDefault(candidate, 0) > 0) {
+                    int steps = offset == 0 ? sequenceLength : offset;
+                    if (steps > maxSteps) {
+                        maxSteps = steps;
+                        bestChar = candidate;
+                    }
+                }
+            }
+
+            if (bestChar == 0) {
+                throw new IllegalStateException(
+                    "No remaining valid characters to select."
+                );
+            }
+
+            remaining.put(bestChar, remaining.get(bestChar) - 1);
+            sequencePointer = (sequencePointer + maxSteps) % sequenceLength;
+            distance += maxSteps;
+        }
+
+        return distance;
+    }
 }
