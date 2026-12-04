@@ -8,8 +8,16 @@ public class AdventOfCode {
         AdventOfCode.class.getName()
     );
 
-    // Usage: java AdventOfCode.java year day part input-file
     public static void main(String[] args) throws ReflectiveOperationException {
+        if (args.length == 1) {
+            if (args[0].equals("--usage")) {
+                System.out.println(
+                    "Usage -> java AdventOfCode.java <year> <day> <part> <input-file>"
+                );
+                return;
+            }
+        }
+
         LOGGER.info("====== Advent Of Code ======");
 
         final var year = args[0];
